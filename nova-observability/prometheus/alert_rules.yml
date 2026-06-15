@@ -1,0 +1,12 @@
+groups:
+  - name: AppAlerts
+    rules:
+      - alert: HighErrorRate
+        expr: (sum(rate(http_errors_total[1m])) / sum(rate(http_requests_total[1m]))) > 0.02
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High Error Rate detected"
+          description: "Error rate is above 2% for the last 1 minute"
+          runbook_url: "https://github.com/kalvium/nova-observability/blob/main/runbook.md"
